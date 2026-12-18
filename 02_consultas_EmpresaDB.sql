@@ -10,38 +10,38 @@ USE EmpresaDB;
 -- NIVEL 3. FUNCIONES DE AGREGACIÓN
 -- ============================================================================
 
--- Ejercicio 1: Calcular el salario promedio de todos los empleados.
+-- Ejercicio 1: Aquí calculo el salario promedio de todos los empleados.
 SELECT 
     ROUND(AVG(Salario), 2) AS SalarioPromedioEmpresa
 FROM Empleado;
 
--- Ejercicio 2: Obtener el salario más alto y el salario más bajo de la empresa.
+-- Ejercicio 2: Aquí obtengo el salario más alto y el salario más bajo de la empresa.
 SELECT 
     MAX(Salario) AS SalarioMasAlto,
     MIN(Salario) AS SalarioMasBajo
 FROM Empleado;
 
--- Ejercicio 3: Contar el número total de empleados registrados.
+-- Ejercicio 3: Contando el número total de empleados registrados.
 SELECT 
     COUNT(EmpID) AS TotalEmpleados
 FROM Empleado;
 
--- Ejercicio 4: Calcular la suma de todos los salarios de la empresa.
+-- Ejercicio 4: Aquí calculo la suma de todos los salarios de la empresa.
 SELECT 
     SUM(Salario) AS SumaTotalSalarios
 FROM Empleado;
 
--- Ejercicio 5: Determinar la edad promedio de los empleados.
+-- Ejercicio 5: Determinando la edad promedio de los empleados.
 SELECT 
     ROUND(AVG(Edad), 2) AS EdadPromedioEmpleados
 FROM Empleado;
 
 
 -- ============================================================================
--- NIVEL 4. AGRUPAMIENTO – GROUP BY Y HAVING
+-- NIVEL 4. GROUP BY Y HAVING
 -- ============================================================================
 
--- Ejercicio 6: Determinar cuántos empleados tiene cada departamento.
+-- Ejercicio 6: Determinando cuántos empleados tiene cada departamento.
 SELECT 
     d.NombreDepto AS Departamento,
     COUNT(e.EmpID) AS CantidadEmpleados
@@ -49,7 +49,7 @@ FROM Departamento d
 LEFT JOIN Empleado e ON d.DeptID = e.DeptID
 GROUP BY d.DeptID, d.NombreDepto;
 
--- Ejercicio 7: Calcular el salario promedio de cada departamento.
+-- Ejercicio 7: Calculando el salario promedio de cada departamento.
 SELECT 
     d.NombreDepto AS Departamento,
     ROUND(AVG(e.Salario), 2) AS SalarioPromedio
@@ -57,7 +57,7 @@ FROM Departamento d
 INNER JOIN Empleado e ON d.DeptID = e.DeptID
 GROUP BY d.DeptID, d.NombreDepto;
 
--- Ejercicio 8: Mostrar los departamentos cuya cantidad de empleados sea superior a 3.
+-- Ejercicio 8: Mostrando los departamentos cuya cantidad de empleados sea superior a 3.
 SELECT 
     d.NombreDepto AS Departamento,
     COUNT(e.EmpID) AS CantidadEmpleados
@@ -66,7 +66,7 @@ INNER JOIN Empleado e ON d.DeptID = e.DeptID
 GROUP BY d.DeptID, d.NombreDepto
 HAVING COUNT(e.EmpID) > 3;
 
--- Ejercicio 9: Mostrar los departamentos cuyo salario promedio sea superior a $4.000.000.
+-- Ejercicio 9: Mostrando los departamentos cuyo salario promedio sea superior a $4.000.000.
 SELECT 
     d.NombreDepto AS Departamento,
     ROUND(AVG(e.Salario), 2) AS SalarioPromedio
@@ -75,7 +75,7 @@ INNER JOIN Empleado e ON d.DeptID = e.DeptID
 GROUP BY d.DeptID, d.NombreDepto
 HAVING AVG(e.Salario) > 4000000;
 
--- Ejercicio 10: Identificar el salario máximo registrado en cada departamento.
+-- Ejercicio 10: Aquí identifico el salario máximo registrado en cada departamento.
 SELECT 
     d.NombreDepto AS Departamento,
     MAX(e.Salario) AS SalarioMaximo
@@ -85,10 +85,10 @@ GROUP BY d.DeptID, d.NombreDepto;
 
 
 -- ============================================================================
--- NIVEL 5. CONSULTAS CON RELACIONES – JOIN
+-- NIVEL 5. CONSULTAS JOIN
 -- ============================================================================
 
--- Ejercicio 11: Mostrar el nombre y apellido de cada empleado junto con el nombre de su departamento.
+-- Ejercicio 11: Mostrando el nombre y apellido de cada empleado junto con el nombre de su departamento.
 SELECT 
     e.Nombre,
     e.Apellido,
@@ -96,7 +96,7 @@ SELECT
 FROM Empleado e
 INNER JOIN Departamento d ON e.DeptID = d.DeptID;
 
--- Ejercicio 12: Consultar los empleados que pertenecen al departamento de Tecnología.
+-- Ejercicio 12: Aquí consulto los empleados que pertenecen al departamento de Tecnología.
 SELECT 
     e.EmpID,
     e.Nombre,
@@ -108,7 +108,7 @@ FROM Empleado e
 INNER JOIN Departamento d ON e.DeptID = d.DeptID
 WHERE d.NombreDepto = 'Tecnologia';
 
--- Ejercicio 13: Mostrar el nombre de cada departamento y la cantidad de empleados asociados.
+-- Ejercicio 13: Mostrando el nombre de cada departamento y la cantidad de empleados asociados.
 SELECT 
     d.NombreDepto AS Departamento,
     COUNT(e.EmpID) AS EmpleadosAsociados
@@ -116,7 +116,7 @@ FROM Departamento d
 LEFT JOIN Empleado e ON d.DeptID = e.DeptID
 GROUP BY d.DeptID, d.NombreDepto;
 
--- Ejercicio 14: Consultar los empleados que trabajan en departamentos ubicados en el edificio principal.
+-- Ejercicio 14: Aquí consulto los empleados que trabajan en departamentos ubicados en el edificio principal.
 SELECT 
     e.EmpID,
     e.Nombre,
@@ -127,7 +127,7 @@ FROM Empleado e
 INNER JOIN Departamento d ON e.DeptID = d.DeptID
 WHERE d.Ubicacion LIKE '%Edificio principal%';
 
--- Ejercicio 15: Mostrar el nombre del departamento, el nombre completo del empleado y su salario,
+-- Ejercicio 15: Mostrando el nombre del departamento, el nombre completo del empleado y su salario,
 -- ordenando los resultados por departamento y salario de mayor a menor.
 SELECT 
     d.NombreDepto AS Departamento,
@@ -142,7 +142,7 @@ ORDER BY d.NombreDepto ASC, e.Salario DESC;
 -- NIVEL 6. SUBCONSULTAS
 -- ============================================================================
 
--- Ejercicio 16: Consultar los empleados que tienen un salario superior al salario promedio de la empresa.
+-- Ejercicio 16: Aquí consulto los empleados que tienen un salario superior al salario promedio de la empresa.
 SELECT 
     EmpID,
     Nombre,
@@ -154,7 +154,7 @@ WHERE Salario > (
     FROM Empleado
 );
 
--- Ejercicio 17: Identificar los empleados que reciben el salario más alto de toda la empresa.
+-- Ejercicio 17: Aquí identifico los empleados que reciben el salario más alto de toda la empresa.
 SELECT 
     EmpID,
     Nombre,
@@ -166,7 +166,7 @@ WHERE Salario = (
     FROM Empleado
 );
 
--- Ejercicio 18: Consultar los empleados cuyo salario sea superior al salario promedio de su respectivo departamento.
+-- Ejercicio 18: Aquí consulto los empleados cuyo salario sea superior al salario promedio de su respectivo departamento.
 SELECT 
     e.EmpID,
     e.Nombre,
@@ -181,7 +181,7 @@ WHERE e.Salario > (
     WHERE e2.DeptID = e.DeptID
 );
 
--- Ejercicio 19: Identificar el departamento que tiene el mayor número de empleados.
+-- Ejercicio 19: Aquí identifico el departamento que tiene el mayor número de empleados.
 SELECT 
     d.DeptID,
     d.NombreDepto AS Departamento,
